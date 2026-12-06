@@ -84,27 +84,41 @@ public class GameLevel extends Scene{
         playerRigidBody2D.mass = 3f;
         player.addComponent(playerRigidBody2D);
 
-        JsonValue map = new JsonReader().parse(Gdx.files.internal("assets/MainScene.dt"));
-        JsonValue composite = map.get("composite");
-        JsonValue content = composite.get("content");
-        JsonValue SimpleImageVO = content.get("SimpleImageVO");
+        JsonValue map = new JsonReader().parse(Gdx.files.internal("assets/teste/Untitled-export/scenes/Untitled.scene.json"));
+        JsonValue entities = map.get("entities");
 
-        for (JsonValue object : SimpleImageVO) {
-            if(!object.has("itemIdentifier")) {
-                TextureAtlas.AtlasRegion region = atlas.findRegion(object.getString("imageName"));
+        for (JsonValue entity : entities) {
             
-                GameObject gameObject = instantiate(object.getString("uniqueId"), object.getFloat("x"), object.getFloat("y") );
+            JsonValue transform = entity.get("transform");
+            JsonValue position = transform.get("position");
+            JsonValue scale = transform.get("scale");
+            //int rotation = transform.getInt("position");
 
-                SpriteRenderer spriteRenderer = new SpriteRenderer(region, region.originalWidth, region.originalHeight);
-                gameObject.transform.setScale( object.has("scaleX") ? object.getFloat("scaleX"): gameObject.transform.getLocalScale().x, object.has("scaleY") ? object.getFloat("scaleY"): gameObject.transform.getLocalScale().y);
-                spriteRenderer.setPivot(object.getFloat("originX"), object.getFloat("originY"));
-                
-                gameObject.addComponent(spriteRenderer);
-                if(object.has("physics")) {
-                    RigidBody2D goundRigid = new RigidBody2D(RigidBody2D.Type.Static);
-                    gameObject.addComponent(goundRigid);
+            GameObject gameObject = instantiate(entity.getString("id"), position.getFloat("x"), position.getFloat("y") );
+            JsonValue components = entity.get("components");
+            for (JsonValue component : components) {
+                String type = component.getString("type");
+                JsonValue fields = component.get("fields");
+                switch (type) {
+                    case "SpriteRenderer":
+                        String texturePath = "assets/teste/Untitled-export/assets/"+fields.getString("texture");
+                        JsonValue size = fields.get("size");
+                        JsonValue pivot = fields.get("pivot");
+                        SpriteRenderer spriteRenderer = new SpriteRenderer(assetLoader.loadTexture(texturePath), size.getFloat("x"), size.getFloat("y"));
+                        gameObject.transform.setScale( scale.getFloat("x"), scale.getFloat("y"));
+                        spriteRenderer.setPivot(pivot.getFloat("x"), pivot.getFloat("y"));
+                        
+                        gameObject.addComponent(spriteRenderer);
+                        break;
+                    default:
+                        break;
                 }
             }
+
+            /*if(object.has("physics")) {
+                RigidBody2D goundRigid = new RigidBody2D(RigidBody2D.Type.Static);
+                gameObject.addComponent(goundRigid);
+            }*/
         }
     }
 
@@ -113,15 +127,15 @@ public class GameLevel extends Scene{
         if(Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             player.getComponent(RigidBody2D.class).addImpulse(0, 320);
         }
-        player.getComponent(RigidBody2D.class).setVelocityX(270);
+        //player.getComponent(RigidBody2D.class).setVelocityX(270);
     }
 
     @Override
     public void onLateUpdate(float deltaTime) {
-        camera.position.x += (player.transform.getX() - camera.position.x) * 5 * deltaTime;
+        /*camera.position.x += (player.transform.getX() - camera.position.x) * 5 * deltaTime;
         camera.position.y += (player.transform.getY() - camera.position.y) * 5 * deltaTime;
 
-        bg.transform.setPosition(camera.position.x, camera.position.y);
+        bg.transform.setPosition(camera.position.x, camera.position.y);*/
     }
 
     Array<Body> bodies = new Array<Body>();

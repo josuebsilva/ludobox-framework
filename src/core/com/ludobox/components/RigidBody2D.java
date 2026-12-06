@@ -173,10 +173,6 @@ public class RigidBody2D extends Component {
         );
     }
 
-    public void setHorizontalVelicity(float vx) {
-        velocity.x = vx;
-    }
-
     public static enum Type {
       Static(0),
       Kinematic(1),

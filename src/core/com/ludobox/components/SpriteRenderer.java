@@ -63,16 +63,18 @@ public class SpriteRenderer extends Component {
         float worldRot      = transform.getWorldRotation();
         Vector2 worldScale  = transform.getWorldScale();
 
-        float originX = pivotX;
-        float originY = pivotY;
+        float originX = width * pivotX;
+        float originY = height * pivotY;
 
         spriteBatch.setColor(tint);
         spriteBatch.draw(
             textureRegion,
             worldPos.x - originX,
             worldPos.y - originY,
-            originX, originY,
-            width, height,
+            originX, 
+            originY,
+            width, 
+            height,
             worldScale.x * (flipX ? -1 : 1),
             worldScale.y * (flipY ? -1 : 1),
             worldRot
