@@ -77,6 +77,16 @@ public class Ludobox implements ApplicationListener{
         stage.act(deltaTime);
 
         //Recalcule the camera matriz after camera moved
+        float width = Gdx.graphics.getWidth();
+        float height = Gdx.graphics.getHeight();
+
+        camera.setToOrtho(
+            false,
+            width,
+            height
+        );
+
+        camera.position.set(0, 0, 0);
         camera.update();
         batch.setProjectionMatrix(camera.combined);
         shapeRenderer.setProjectionMatrix(camera.combined);

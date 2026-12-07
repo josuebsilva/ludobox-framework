@@ -4,20 +4,20 @@
   "name": "Untitled",
   "entities": [
     {
-      "id": "09cf56a1-09e0-4e38-868b-5f85178ed3f6",
-      "name": "Player",
+      "id": "275c1601-0653-4ecf-8044-de33fb2349a2",
+      "name": "Square_blue",
       "parent": null,
       "active": true,
       "tag": "",
       "transform": {
         "position": {
-          "x": 533.9999999999998,
-          "y": -340
+          "x": -21.316173899999935,
+          "y": -57.24836509999996
         },
         "rotation": 0,
         "scale": {
-          "x": 1,
-          "y": 1
+          "x": 0.8153153458955326,
+          "y": 0.09774946629563885
         }
       },
       "components": [
@@ -25,7 +25,7 @@
           "type": "SpriteRenderer",
           "enabled": true,
           "fields": {
-            "texture": "sprites/player.png",
+            "texture": "sprites/square_blue.png",
             "color": {
               "r": 1,
               "g": 1,
@@ -39,29 +39,129 @@
               "y": 0.5
             },
             "size": {
-              "x": 64,
-              "y": 64
+              "x": 1024,
+              "y": 1024
             },
-            "order": 2
+            "order": 0
+          }
+        },
+        {
+          "type": "RigidBody2D",
+          "enabled": true,
+          "fields": {
+            "type": "Static",
+            "useGravity": false,
+            "gravityScale": 0,
+            "mass": 1,
+            "friction": 0.4,
+            "bounce": 0
           }
         }
       ]
     },
     {
-      "id": "08ed2b0c-c299-4bdf-86aa-8c6301e4b4df",
+      "id": "6b3a7bcd-db4f-43d3-8290-38c44001a94b",
+      "name": "Square_blue",
+      "parent": null,
+      "active": true,
+      "tag": "",
+      "transform": {
+        "position": {
+          "x": 22.88283459999998,
+          "y": 211.15949290000017
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 0.8801995514111176,
+          "y": 0.08899176954732516
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteRenderer",
+          "enabled": true,
+          "fields": {
+            "texture": "sprites/square_blue.png",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "flipX": false,
+            "flipY": false,
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "size": {
+              "x": 1024,
+              "y": 1024
+            },
+            "order": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "117adfdf-36a3-435c-8f2b-1832e7e023f1",
+      "name": "Square_blue",
+      "parent": null,
+      "active": true,
+      "tag": "",
+      "transform": {
+        "position": {
+          "x": -192.21688099999974,
+          "y": 33.359188900000234
+        },
+        "rotation": 0,
+        "scale": {
+          "x": 0.050473186119873885,
+          "y": 0.14511041009463724
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteRenderer",
+          "enabled": true,
+          "fields": {
+            "texture": "sprites/square_blue.png",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "flipX": false,
+            "flipY": false,
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "size": {
+              "x": 1024,
+              "y": 1024
+            },
+            "order": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "4114dbff-73c7-4962-8c4f-2ba2c3da1aa6",
       "name": "Enemy",
       "parent": null,
       "active": true,
       "tag": "",
       "transform": {
         "position": {
-          "x": 720,
-          "y": -330
+          "x": -366.1519609999997,
+          "y": 72.01142890000021
         },
         "rotation": 0,
         "scale": {
-          "x": 1,
-          "y": 1
+          "x": 0.6363636363636352,
+          "y": 0.6666666666666667
         }
       },
       "components": [
@@ -86,469 +186,22 @@
               "x": 64,
               "y": 64
             },
-            "order": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": "c8b49e5f-195d-4baa-9c15-2c4b028df630",
-      "name": "Tree",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 860,
-          "y": -380
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/tree.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 64,
-              "y": 96
-            },
             "order": 0
           }
-        }
-      ]
-    },
-    {
-      "id": "e6eb9707-0843-422d-800c-b4ab1a6c2a24",
-      "name": "Crate 1",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 32.05083636182184,
-          "y": 32.05083636182184
         },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
         {
-          "type": "SpriteRenderer",
+          "type": "RigidBody2D",
           "enabled": true,
           "fields": {
-            "texture": "sprites/crate.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 64,
-              "y": 64
-            },
-            "order": 0
+            "type": "Dynamic",
+            "useGravity": true,
+            "gravityScale": 1,
+            "mass": 1,
+            "friction": 0.4,
+            "bounce": 0
           }
         }
       ]
-    },
-    {
-      "id": "103c1fe5-b8a4-47a6-9b5a-72cf0fdc0da0",
-      "name": "Crate 2",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 107,
-          "y": 36.99999999999958
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/crate.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 64,
-              "y": 64
-            },
-            "order": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "5b7128cc-5464-46b3-92b2-a64eb7609c46",
-      "name": "Crate 3",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 304,
-          "y": -420
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/crate.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 64,
-              "y": 64
-            },
-            "order": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "bcfbec75-4de1-480d-bd4b-cea892bfd5fa",
-      "name": "Crate 4",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 376,
-          "y": -420
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/crate.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 64,
-              "y": 64
-            },
-            "order": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "3a080d60-b185-42fb-b3c2-6d9e35e28b1f",
-      "name": "Coin 1",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 520,
-          "y": -220
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/coin.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 32,
-              "y": 32
-            },
-            "order": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "26c9f31f-f39f-4d2b-99fd-69f3d530614b",
-      "name": "Coin 2",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 568,
-          "y": -220
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/coin.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 32,
-              "y": 32
-            },
-            "order": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "d8ef9c7b-fa2b-48b5-95d4-c5c3e5d834e9",
-      "name": "Coin 3",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 616,
-          "y": -220
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/coin.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 32,
-              "y": 32
-            },
-            "order": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "99ba1efd-48ac-4d88-b7e8-9c73166f7814",
-      "name": "Coin 4",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 664,
-          "y": -220
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/coin.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 32,
-              "y": 32
-            },
-            "order": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "db9b0ce2-fc9c-4157-af2a-cd1129bb49a4",
-      "name": "Coin 5",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 712,
-          "y": -220
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": [
-        {
-          "type": "SpriteRenderer",
-          "enabled": true,
-          "fields": {
-            "texture": "sprites/coin.png",
-            "color": {
-              "r": 1,
-              "g": 1,
-              "b": 1,
-              "a": 1
-            },
-            "flipX": false,
-            "flipY": false,
-            "pivot": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "size": {
-              "x": 32,
-              "y": 32
-            },
-            "order": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "6d18f095-9d89-4ca9-ae5e-88369533e4f3",
-      "name": "Main Camera",
-      "parent": null,
-      "active": true,
-      "tag": "",
-      "transform": {
-        "position": {
-          "x": 480,
-          "y": -300
-        },
-        "rotation": 0,
-        "scale": {
-          "x": 1,
-          "y": 1
-        }
-      },
-      "components": []
     }
   ]
 }

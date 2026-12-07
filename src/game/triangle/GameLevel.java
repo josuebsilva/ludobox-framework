@@ -78,12 +78,6 @@ public class GameLevel extends Scene{
         player.addComponent(renderPlayer);
         renderPlayer.setPivot(100 / 2, 100 / 2);
 
-        //Physics
-        RigidBody2D playerRigidBody2D = new RigidBody2D(RigidBody2D.Type.Dynamic);
-        playerRigidBody2D.useGravity = true;
-        playerRigidBody2D.mass = 3f;
-        player.addComponent(playerRigidBody2D);
-
         JsonValue map = new JsonReader().parse(Gdx.files.internal("assets/teste/Untitled-export/scenes/Untitled.scene.json"));
         JsonValue entities = map.get("entities");
 
@@ -110,6 +104,15 @@ public class GameLevel extends Scene{
                         
                         gameObject.addComponent(spriteRenderer);
                         break;
+                    case "RigidBody2D":
+                        //Physics
+                        RigidBody2D.Type typeBody = RigidBody2D.Type.valueOf(fields.getString("type"));
+                        RigidBody2D rigidBody2D = new RigidBody2D(typeBody);
+                        rigidBody2D.useGravity = fields.getBoolean("useGravity");
+                        rigidBody2D.gravityScale = fields.getFloat("gravityScale");
+                        rigidBody2D.mass = fields.getFloat("mass");
+                        gameObject.addComponent(rigidBody2D);
+                        break;
                     default:
                         break;
                 }
@@ -133,9 +136,9 @@ public class GameLevel extends Scene{
     @Override
     public void onLateUpdate(float deltaTime) {
         /*camera.position.x += (player.transform.getX() - camera.position.x) * 5 * deltaTime;
-        camera.position.y += (player.transform.getY() - camera.position.y) * 5 * deltaTime;
+        camera.position.y += (player.transform.getY() - camera.position.y) * 5 * deltaTime; */
 
-        bg.transform.setPosition(camera.position.x, camera.position.y);*/
+        bg.transform.setPosition(camera.position.x, camera.position.y);
     }
 
     Array<Body> bodies = new Array<Body>();
